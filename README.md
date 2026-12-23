@@ -1,26 +1,28 @@
 # MoXiao Xposed Plus
 
-An Android LSPosed module project for user-controlled interface enhancements and Markdown rendering.
+An Android companion app and modern LSPosed module skeleton.
 
-## Project status
+## Current status
 
-The repository is being initialized. The Android app, LSPosed entry point, and GitHub Actions build workflow will be added and validated incrementally.
+- Android/Kotlin application scaffold is present.
+- Local CommonMark Markdown preview is implemented.
+- Modern libxposed API 102 entry point and module metadata are registered.
+- LSPosed scope is limited to QQ (`com.tencent.mobileqq`) and WeChat (`com.tencent.mm`).
+- GitHub Actions is configured to build a debug APK and upload it as an artifact.
 
-## Planned baseline
+**Important:** The LSPosed entry point currently performs no app-specific hooks. QQ/WeChat message handling, anti-revoke behavior, and temporary-media behavior are not implemented. They require separate compatibility work and careful privacy review.
 
-- Kotlin and Android Gradle Plugin
-- Minimum Android API: 26 (Android 8.0)
-- Java 17 build environment
-- Markdown rendering with CommonMark
-- GitHub Actions build artifact
+## Build
 
-## Compatibility note
+The workflow in `.github/workflows/build.yml` runs on pushes to `main`, pull requests, or manual dispatch. The APK is expected at `app/build/outputs/apk/debug/app-debug.apk`.
 
-Runtime compatibility depends on the installed LSPosed framework version and target Android version. Android API 26–27 may be able to install the companion app but may not be supported by newer LSPosed runtime versions.
+## Compatibility
 
-## Privacy
+The companion app has `minSdk 26` (Android 8.0). Current LSPosed v2.x runtime support starts at Android 9 (API 28), and this project targets Modern Xposed API 102. Installing the companion app on API 26–27 does not imply LSPosed runtime compatibility.
 
-Any message-related features must remain transparent and locally controlled. This project will not include covert collection or remote export of private conversations or temporary media.
+## Privacy and safety
+
+Markdown preview is processed locally. Future app integrations must be transparent, opt-in, narrowly scoped, and local-only. This project will not include covert collection or remote export of private conversations or temporary media.
 
 ## Developer
 
