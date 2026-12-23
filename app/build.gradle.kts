@@ -21,8 +21,13 @@ android {
     }
 
     kotlinOptions { jvmTarget = "17" }
+
+    packaging {
+        resources.merges += "META-INF/xposed/*"
+    }
 }
 
 dependencies {
     implementation("org.commonmark:commonmark:0.24.0")
+    compileOnly("io.github.libxposed:api:102.0.0")
 }
